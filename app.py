@@ -2,9 +2,9 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-# -----------------------------
+
 # Load Model and Features
-# -----------------------------
+
 model = joblib.load("models/Cleaned_Customer_Churn.pkl")
 features = joblib.load("models/feature.pkl")
 
@@ -13,9 +13,8 @@ st.set_page_config(page_title="Customer Churn Prediction", page_icon="📊")
 st.title("📊 Customer Churn Prediction")
 st.write("Enter customer information to predict whether the customer is likely to churn.")
 
-# -----------------------------
 # User Inputs
-# -----------------------------
+
 
 senior = st.selectbox("Senior Citizen", [0, 1])
 
@@ -91,9 +90,9 @@ payment = st.selectbox(
     ]
 )
 
-# -----------------------------
+
 # Create Input DataFrame
-# -----------------------------
+
 
 input_df = pd.DataFrame(0, index=[0], columns=features)
 
@@ -170,9 +169,9 @@ elif payment == "Electronic check":
 elif payment == "Mailed check":
     input_df["PaymentMethod_Mailed check"] = 1
 
-# -----------------------------
+
 # Prediction
-# -----------------------------
+
 
 if st.button("Predict"):
 
@@ -182,7 +181,7 @@ if st.button("Predict"):
 
     if prediction == 1:
         st.error("⚠️ Customer is likely to Churn")
-        st.write(f"Probability of Churn: **{probability[1]*100:.2f}%**")
+    
     else:
         st.success("✅ Customer is likely to Stay")
-        st.write(f"Probability of Staying: **{probability[0]*100:.2f}%**")
+     
