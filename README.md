@@ -91,7 +91,7 @@ Customer-Churn-Prediction/
 ├── models/
 │   ├── Customer_Churn_model.pkl
 │   ├── scaler.pkl
-│   └── features.pkl
+│   └── feature.pkl
 │
 ├── notebook/
 │   ├── cleaning_and_EDA.ipynb
@@ -99,8 +99,7 @@ Customer-Churn-Prediction/
 │
 ├── app.py
 ├── requirements.txt
-├── README.md
-└── .gitignore
+└── README.md
 ```
 
 
