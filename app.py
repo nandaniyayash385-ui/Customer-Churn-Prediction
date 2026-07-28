@@ -8,30 +8,108 @@ import joblib
 model = joblib.load("models/Cleaned_Customer_Churn.pkl")
 features = joblib.load("models/feature.pkl")
 
-st.set_page_config(page_title="Customer Churn Prediction", page_icon="📊", layout="wide")
+st.set_page_config(page_title="Customer Churn Prediction", page_icon="🔮", layout="wide")
 
 st.markdown("""
 <style>
+    /* Main Background Gradient */
+    .stApp {
+        background: linear-gradient(135deg, #0f172a 0%, #1e1e2f 100%);
+        color: #f8fafc;
+    }
+    
+    /* Dashboard Title */
+    h1 {
+        background: -webkit-linear-gradient(45deg, #38bdf8, #818cf8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800 !important;
+    }
+
+    /* Subheaders */
+    h3, h4 {
+        color: #e2e8f0 !important;
+        font-weight: 600;
+    }
+
+    /* Style the horizontal rules */
+    hr {
+        border: 0;
+        height: 1px;
+        background: linear-gradient(to right, transparent, #475569, transparent);
+        margin: 25px 0;
+    }
+    
+    /* Widget Labels */
+    label {
+        color: #cbd5e1 !important;
+        font-weight: 500 !important;
+    }
+
+    /* Streamlit Input Widgets Customization */
+    div[data-baseweb="select"] > div, input[type="number"] {
+        background-color: #1e293b !important;
+        border: 1px solid #334155 !important;
+        border-radius: 8px !important;
+        color: white !important;
+        transition: all 0.3s ease !important;
+    }
+    
+    /* Hover effects for inputs */
+    div[data-baseweb="select"] > div:hover, div[data-baseweb="input"]:hover {
+        border-color: #818cf8 !important;
+        box-shadow: 0 0 12px rgba(129, 140, 248, 0.4) !important;
+    }
+
+    /* Center and Style the predict button for responsive design */
+    div.stButton {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
     div.stButton > button:first-child {
-        background-color: #ff4b4b;
+        background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 100%);
         color: white;
         border: none;
-        border-radius: 8px;
-        padding: 10px 24px;
-        font-size: 18px;
-        font-weight: 600;
-        transition: 0.3s;
-        box-shadow: 0 4px 6px rgba(255, 75, 75, 0.2);
+        border-radius: 10px;
+        padding: 12px 24px;
+        font-size: 20px;
+        font-weight: 700;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+        width: 100%;
+        max-width: 400px;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
     }
     div.stButton > button:first-child:hover {
-        background-color: #ff2a2a;
-        box-shadow: 0 6px 10px rgba(255, 75, 75, 0.3);
-        transform: translateY(-2px);
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 8px 25px rgba(124, 58, 237, 0.6);
+        background: linear-gradient(90deg, #5b52ea 0%, #8b5cf6 100%);
     }
+    div.stButton > button:first-child:active {
+        transform: translateY(1px) scale(0.98);
+    }
+    
+    /* Make typography scale better on mobile */
+    @media (max-width: 768px) {
+        h1 {
+            font-size: 28px !important;
+        }
+        h3 {
+            font-size: 20px !important;
+        }
+        hr {
+            margin: 15px 0;
+        }
+    }
+    
+    /* Hide Streamlit Branding for cleaner look */
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
 </style>
 """, unsafe_allow_html=True)
 
-st.title("📊 Customer Churn Prediction Dashboard")
+st.title("🔮 Customer Churn Prediction Dashboard")
 st.markdown("#### 💡 Empower your business by predicting customer retention!")
 st.write("Please fill in the customer's information below to assess their churn risk.")
 
@@ -165,16 +243,14 @@ st.markdown("---")
 st.markdown("### 🚀 Predict Customer Churn")
 st.markdown("<br>", unsafe_allow_html=True)
 
-predict_col1, predict_col2, predict_col3 = st.columns([1, 2, 1])
-with predict_col2:
-    if st.button("🔮 Predict Churn Risk", use_container_width=True):
+if st.button("🔮 Predict Churn Risk", use_container_width=True):
 
-        prediction = model.predict(input_df)[0]
-        probability = model.predict_proba(input_df)[0]
+    prediction = model.predict(input_df)[0]
+    probability = model.predict_proba(input_df)[0]
 
-        st.markdown("<br>", unsafe_allow_html=True)
-        if prediction == 1:
-            st.error(f"⚠️ **High Risk!** This customer is likely to **Churn**. (Probability: {probability[1]*100:.2f}%)", icon="🚨")
-        else:
-            st.success(f"✅ **Safe!** This customer is likely to **Stay**. (Probability: {probability[0]*100:.2f}%)", icon="🛡️")
+    st.markdown("<br>", unsafe_allow_html=True)
+    if prediction == 1:
+        st.error(f"⚠️ **High Risk!** This customer is likely to **Churn**. (Probability: {probability[1]*100:.2f}%)", icon="🚨")
+    else:
+        st.success(f"✅ **Safe!** This customer is likely to **Stay**. (Probability: {probability[0]*100:.2f}%)", icon="🛡️")
      
